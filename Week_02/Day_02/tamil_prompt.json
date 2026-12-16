@@ -1,0 +1,25 @@
+{
+  "template_name": "tamil_prompt.json",
+  "scene_summary": "A rural community celebration near Madurai, Tamil Nadu during Thai Pongal combining an outdoor Pongal pot boiling with sugarcane and turmeric, a silambam practitioner spinning a bamboo staff, and a decorated Jallikattu bull with spectators in a single cohesive village scene.",
+  "subject": "Tamil villagers in handloom cotton veshtis and Madurai cotton saris gathered around a decorated brass and clay pot boiling milk, rice, and jaggery over an outdoor wood fire beside fresh sugarcane stalks and turmeric plants, while a silambam practitioner spins a long bamboo staff in a clearing and a decorated Jallikattu bull stands managed by handlers in the midground arena with onlookers",
+  "setting": "Sunlit open red-earth village ground and courtyard edge near Madurai, Tamil Nadu during mid-January Thai Pongal harvest season, featuring lime-washed brick houses with terracotta-tiled verandas, a rice-flour kolam on the ground, a cordoned arena, and distant palmyra trees",
+  "time_of_day": "Crisp morning during mid-January Thai Pongal harvest season",
+  "lighting": "Bright natural morning sunlight casting crisp shadows across red earth, brass pots, rising steam, and fine dust",
+  "camera": "Wide-angle documentary shot on a 28mm lens capturing all three festive elements within one cohesive spatial scene at medium-deep depth of field",
+  "palette": "Deep crimson, ochre red earth, rich emerald sugarcane green, bright marigold saffron, burnished brass gold, chalky white kolam flour, and handloom cotton tones",
+  "style": "Documentary photojournalism with natural motion clarity on the spinning bamboo staff, authentic rural textures, and unposed candid framing",
+  "aspect_ratio": "4:3",
+  "avoid": [
+    "generic Indian postcard cliches",
+    "heavy bridal makeup or synthetic studio lighting",
+    "modern plastic chairs, nylon banners, or neon signage",
+    "watermarks, text overlays, borders, split screens, or collages",
+    "north indian architectural motifs or rajasthani costumes"
+  ],
+  "video_motion": {
+    "camera_movement": "Slow documentary camera pan across the scene from the boiling Pongal hearth toward the silambam clearing and Jallikattu arena",
+    "subject_motion": "Steam and frothing milk rising from the boiling Pongal pot over a wood fire, the silambam practitioner spinning the bamboo staff with natural motion and kicking up dust on the red earth, and the Jallikattu bull, handlers, and crowd moving naturally",
+    "environmental_motion": "Rising smoke and drifting dust motes, gentle movement in sugarcane leaves, and natural crowd activity",
+    "pacing_and_frame_rate": "Short documentary clip at 24fps with smooth, natural motion"
+  }
+}
