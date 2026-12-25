@@ -1,0 +1,193 @@
+{
+  "name": "Slack AI Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ab80063f-241e-4ecd-a5ac-358cba2c19da",
+              "name": "recipe",
+              "value": "={{ $json.event?.text ?? $json.text ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "d45f4515-d223-4130-b094-848f3f841e32",
+              "name": "channelId",
+              "value": "={{ $json.event?.channel ?? $json.channel ?? '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -80,
+        -64
+      ],
+      "id": "b63b31e8-0e21-476f-9b7f-c2c4f8c5127c",
+      "name": "Mapping slack message"
+    },
+    {
+      "parameters": {
+        "trigger": [
+          "message"
+        ],
+        "channelId": {
+          "__rl": true,
+          "value": "C0D021B3FRU",
+          "mode": "list",
+          "cachedResultName": "receipe-n8n"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        -64
+      ],
+      "id": "bf8cb3c6-5c5e-4a6a-9873-cb6395778d98",
+      "name": "Slack",
+      "webhookId": "4195414f-61e2-4dda-8f2c-84721b14cfa8",
+      "credentials": {
+        "slackApi": {
+          "id": "d13AjOG4QXkHjeAj",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        80,
+        144
+      ],
+      "id": "0254b59c-aea4-48f1-91ae-11949e5fe036",
+      "name": "Open AI",
+      "credentials": {
+        "openAiApi": {
+          "id": "S9FCQqYVYkq3vV60",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Mapping slack message').first().json.channelId }}",
+          "mode": "id"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        496,
+        -64
+      ],
+      "id": "d1e436e0-7711-43c8-b368-f990d7ff3e49",
+      "name": "Bot message",
+      "webhookId": "0badc06b-7a43-4f3b-aef2-35e11e0d82a2",
+      "credentials": {
+        "slackApi": {
+          "id": "d13AjOG4QXkHjeAj",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ `You are a helpful AI cooking assistant.\n\nThe user wants to prepare: ${$json.recipe}\n\nList all ingredients required to prepare this recipe.\n\nRequirements:\n1. Include approximate quantities for 2-3 servings.\n2. Return a clear bulleted shopping list.\n3. Keep the response short and practical.\n4. Do not include cooking instructions.\n5. If the recipe name is unclear, ask the user to rephrase it.\n\nFormat:\n\n🍽️ To make [Recipe Name] you will need\n\n- Ingredient - Quantity\n\nHappy Cooking!` }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        144,
+        -64
+      ],
+      "id": "2a2b300c-8e93-47cb-8345-9259300a0cdc",
+      "name": "System Prompt"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Mapping slack message": {
+      "main": [
+        [
+          {
+            "node": "System Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack": {
+      "main": [
+        [
+          {
+            "node": "Mapping slack message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open AI": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "System Prompt",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "System Prompt": {
+      "main": [
+        [
+          {
+            "node": "Bot message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "677685a8-83d5-45b4-8d96-fad65852069d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "801d8933a4129fe2b645d82a8bb4d9c3ba3abc75cc15e781f10466cf40ea5923"
+  },
+  "nodeGroups": [],
+  "id": "9Q2cr0Xh0FBUPBpu",
+  "tags": []
+}

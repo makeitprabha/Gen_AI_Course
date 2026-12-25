@@ -1,0 +1,180 @@
+{
+  "name": "Gmail n8n Automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -800,
+        -80
+      ],
+      "id": "3ad734f0-f9d3-488c-bdb8-e39500ac872c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1iaZEWmX4tTET2mC_JzW9lKL_O4QmXDswbQoBhR4tSOU",
+          "mode": "list",
+          "cachedResultName": "n8n gmail automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iaZEWmX4tTET2mC_JzW9lKL_O4QmXDswbQoBhR4tSOU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iaZEWmX4tTET2mC_JzW9lKL_O4QmXDswbQoBhR4tSOU/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -592,
+        -80
+      ],
+      "id": "1b78842f-0108-458a-877e-40f4d710b5f5",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XzReI2xkPbkG87DO",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const escapeHtml = (value) =>\n  String(value ?? '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace(/\"/g, '&quot;');\n\nconst rows = $input\n  .all()\n  .map((item) => item.json)\n  .filter((r) =>\n    r &&\n    Object.values(r).some(\n      (v) => v !== undefined && v !== null && String(v).trim() !== ''\n    )\n  );\n\nif (rows.length === 0) {\n  return [];\n}\n\nconst tableRows = rows\n  .map(\n    (r) => `\n      <tr>\n        <td style=\"padding:8px;border:1px solid #ddd;\">${escapeHtml(r.name ?? r.Name ?? 'N/A')}</td>\n        <td style=\"padding:8px;border:1px solid #ddd;\">${escapeHtml(r.course ?? r.Course ?? 'N/A')}</td>\n        <td style=\"padding:8px;border:1px solid #ddd;\">${escapeHtml(r.status ?? r.Status ?? 'N/A')}</td>\n      </tr>`\n  )\n  .join('');\n\nconst htmlBody = `\n  <p>Hi Buddy,</p>\n  <p>Here is the latest data from the sheet:</p>\n  <table style=\"border-collapse:collapse;width:100%;max-width:640px;font-family:Arial,sans-serif;font-size:14px;\">\n    <thead>\n      <tr style=\"background:#f4f4f4;text-align:left;\">\n        <th style=\"padding:8px;border:1px solid #ddd;\">Name</th>\n        <th style=\"padding:8px;border:1px solid #ddd;\">Course</th>\n        <th style=\"padding:8px;border:1px solid #ddd;\">Status</th>\n      </tr>\n    </thead>\n    <tbody>${tableRows}</tbody>\n  </table>\n  <p>Regards,<br>Prabakaran</p>\n`.trim();\n\nreturn [\n  {\n    json: {\n      subject: 'Data Summary from Google Sheet',\n      htmlBody,\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -112,
+        -96
+      ],
+      "id": "e3e80b5a-9963-453d-af29-39c5f53ecdc3",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "592666f0-8276-4478-8156-7c5c87026585",
+              "leftValue": "={{ $input.all().length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -352,
+        -80
+      ],
+      "id": "f5f5a11d-20f4-48f3-b6cf-c71483049358",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "ridhanprabakaran@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.htmlBody }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        112,
+        -96
+      ],
+      "id": "fda149f3-18bf-4d1d-821d-0296ecb2a594",
+      "name": "Send a message",
+      "webhookId": "72192900-6bf9-4c33-90af-a59baabb271d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Ab9GRRIcvKtZeOo3",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f66ab0c1-b372-4398-b342-c5e74aad8124",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "801d8933a4129fe2b645d82a8bb4d9c3ba3abc75cc15e781f10466cf40ea5923"
+  },
+  "nodeGroups": [],
+  "id": "QmLzBiYOTl68b4Y1",
+  "tags": []
+}
